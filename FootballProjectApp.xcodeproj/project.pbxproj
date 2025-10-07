@@ -1,0 +1,606 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		64E833E12E954E0B0053CB54 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E833D72E954E0B0053CB54 /* AppDelegate.swift */; };
+		64E833E22E954E0B0053CB54 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E833DE2E954E0B0053CB54 /* SceneDelegate.swift */; };
+		64E833E32E954E0B0053CB54 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E833DF2E954E0B0053CB54 /* ViewController.swift */; };
+		64E833E42E954E0B0053CB54 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 64E833D82E954E0B0053CB54 /* Assets.xcassets */; };
+		64E833E62E954E0B0053CB54 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 64E833DB2E954E0B0053CB54 /* LaunchScreen.storyboard */; };
+		64E833E72E954E0B0053CB54 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 64E833DD2E954E0B0053CB54 /* Main.storyboard */; };
+		64E833EC2E954E6F0053CB54 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 64E833EB2E954E6F0053CB54 /* RealmSwift */; };
+		64E833ED2E954E740053CB54 /* RealmSwift in Embed Frameworks */ = {isa = PBXBuildFile; productRef = 64E833EB2E954E6F0053CB54 /* RealmSwift */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		64E833F02E954EBD0053CB54 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E833EF2E954EBD0053CB54 /* SettingsViewModel.swift */; };
+		64E833F22E954ED20053CB54 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E833F12E954ED20053CB54 /* SettingsView.swift */; };
+		64E833F42E954EDB0053CB54 /* TimerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E833F32E954EDB0053CB54 /* TimerViewModel.swift */; };
+		64E833F62E954EFA0053CB54 /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E833F52E954EFA0053CB54 /* TimerView.swift */; };
+		64E833F82E954F0A0053CB54 /* AddEditDrillViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E833F72E954F0A0053CB54 /* AddEditDrillViewModel.swift */; };
+		64E833FA2E954F150053CB54 /* AddEditDrillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E833F92E954F150053CB54 /* AddEditDrillView.swift */; };
+		64E833FC2E954F1D0053CB54 /* DrillDetailsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E833FB2E954F1D0053CB54 /* DrillDetailsViewModel.swift */; };
+		64E833FE2E954F280053CB54 /* DrillDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E833FD2E954F280053CB54 /* DrillDetailsView.swift */; };
+		64E834002E954F310053CB54 /* DrillLibraryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E833FF2E954F310053CB54 /* DrillLibraryViewModel.swift */; };
+		64E834022E954F390053CB54 /* CustomSegmentedControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834012E954F390053CB54 /* CustomSegmentedControl.swift */; };
+		64E834042E954F420053CB54 /* DrillCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834032E954F420053CB54 /* DrillCardView.swift */; };
+		64E834062E954F4D0053CB54 /* DrillLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834052E954F4D0053CB54 /* DrillLibraryView.swift */; };
+		64E834082E954F560053CB54 /* StrategyToken.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834072E954F560053CB54 /* StrategyToken.swift */; };
+		64E8340A2E954F600053CB54 /* AddStrategyTokenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834092E954F600053CB54 /* AddStrategyTokenView.swift */; };
+		64E8340C2E954F680053CB54 /* DraggableStrategyTokenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E8340B2E954F680053CB54 /* DraggableStrategyTokenView.swift */; };
+		64E8340E2E954F710053CB54 /* StrategyBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E8340D2E954F710053CB54 /* StrategyBoardView.swift */; };
+		64E834102E954F7A0053CB54 /* TrainingDetailsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E8340F2E954F7A0053CB54 /* TrainingDetailsViewModel.swift */; };
+		64E834122E954F880053CB54 /* TrainingDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834112E954F880053CB54 /* TrainingDetailsView.swift */; };
+		64E834142E954FA30053CB54 /* TrainingDurationOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834132E954FA30053CB54 /* TrainingDurationOption.swift */; };
+		64E834162E954FBD0053CB54 /* SaveButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834152E954FBD0053CB54 /* SaveButton.swift */; };
+		64E834182E954FC60053CB54 /* PositionPickerSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834172E954FC60053CB54 /* PositionPickerSection.swift */; };
+		64E8341A2E954FD00053CB54 /* TextFieldSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834192E954FD00053CB54 /* TextFieldSection.swift */; };
+		64E8341C2E954FDA0053CB54 /* PhotoSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E8341B2E954FDA0053CB54 /* PhotoSection.swift */; };
+		64E8341E2E954FE40053CB54 /* CustomNavigationBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E8341D2E954FE40053CB54 /* CustomNavigationBar.swift */; };
+		64E834202E954FED0053CB54 /* PlayerPosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E8341F2E954FED0053CB54 /* PlayerPosition.swift */; };
+		64E834222E954FFD0053CB54 /* TrainingScheduleSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834212E954FFD0053CB54 /* TrainingScheduleSection.swift */; };
+		64E834242E9550070053CB54 /* TrainingCardViewNonObserved.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834232E9550070053CB54 /* TrainingCardViewNonObserved.swift */; };
+		64E834262E9550100053CB54 /* TeamRosterSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834252E9550100053CB54 /* TeamRosterSection.swift */; };
+		64E834282E95501A0053CB54 /* PlayerCardViewNonObserved.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834272E95501A0053CB54 /* PlayerCardViewNonObserved.swift */; };
+		64E8342A2E95506D0053CB54 /* PlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834292E95506D0053CB54 /* PlaceholderView.swift */; };
+		64E8342C2E9550760053CB54 /* DateHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E8342B2E9550760053CB54 /* DateHelpers.swift */; };
+		64E8342E2E95507F0053CB54 /* TeamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E8342D2E95507F0053CB54 /* TeamView.swift */; };
+		64E834302E9550890053CB54 /* TeamViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E8342F2E9550890053CB54 /* TeamViewModel.swift */; };
+		64E834322E9550940053CB54 /* OnboardingStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834312E9550940053CB54 /* OnboardingStep.swift */; };
+		64E834342E95509F0053CB54 /* DrillCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834332E95509F0053CB54 /* DrillCategory.swift */; };
+		64E834362E9550AC0053CB54 /* Color.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834352E9550AC0053CB54 /* Color.swift */; };
+		64E834382E9550B70053CB54 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834372E9550B70053CB54 /* ImagePicker.swift */; };
+		64E8343A2E9550C00053CB54 /* TabBarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E834392E9550C00053CB54 /* TabBarItem.swift */; };
+		64E8343C2E9550C90053CB54 /* CustomTabBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E8343B2E9550C90053CB54 /* CustomTabBarView.swift */; };
+		64E8343E2E9550D20053CB54 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E8343D2E9550D20053CB54 /* MainTabView.swift */; };
+		64E834402E9550DB0053CB54 /* IniterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E8343F2E9550DB0053CB54 /* IniterView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		64E833EE2E954E740053CB54 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				64E833ED2E954E740053CB54 /* RealmSwift in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		64E833BF2E954DF80053CB54 /* FootballProjectApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FootballProjectApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		64E833D72E954E0B0053CB54 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		64E833D82E954E0B0053CB54 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		64E833D92E954E0B0053CB54 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		64E833DA2E954E0B0053CB54 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		64E833DC2E954E0B0053CB54 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		64E833DE2E954E0B0053CB54 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		64E833DF2E954E0B0053CB54 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		64E833EF2E954EBD0053CB54 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
+		64E833F12E954ED20053CB54 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		64E833F32E954EDB0053CB54 /* TimerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerViewModel.swift; sourceTree = "<group>"; };
+		64E833F52E954EFA0053CB54 /* TimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerView.swift; sourceTree = "<group>"; };
+		64E833F72E954F0A0053CB54 /* AddEditDrillViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddEditDrillViewModel.swift; sourceTree = "<group>"; };
+		64E833F92E954F150053CB54 /* AddEditDrillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddEditDrillView.swift; sourceTree = "<group>"; };
+		64E833FB2E954F1D0053CB54 /* DrillDetailsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrillDetailsViewModel.swift; sourceTree = "<group>"; };
+		64E833FD2E954F280053CB54 /* DrillDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrillDetailsView.swift; sourceTree = "<group>"; };
+		64E833FF2E954F310053CB54 /* DrillLibraryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrillLibraryViewModel.swift; sourceTree = "<group>"; };
+		64E834012E954F390053CB54 /* CustomSegmentedControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomSegmentedControl.swift; sourceTree = "<group>"; };
+		64E834032E954F420053CB54 /* DrillCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrillCardView.swift; sourceTree = "<group>"; };
+		64E834052E954F4D0053CB54 /* DrillLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrillLibraryView.swift; sourceTree = "<group>"; };
+		64E834072E954F560053CB54 /* StrategyToken.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrategyToken.swift; sourceTree = "<group>"; };
+		64E834092E954F600053CB54 /* AddStrategyTokenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddStrategyTokenView.swift; sourceTree = "<group>"; };
+		64E8340B2E954F680053CB54 /* DraggableStrategyTokenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DraggableStrategyTokenView.swift; sourceTree = "<group>"; };
+		64E8340D2E954F710053CB54 /* StrategyBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrategyBoardView.swift; sourceTree = "<group>"; };
+		64E8340F2E954F7A0053CB54 /* TrainingDetailsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingDetailsViewModel.swift; sourceTree = "<group>"; };
+		64E834112E954F880053CB54 /* TrainingDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingDetailsView.swift; sourceTree = "<group>"; };
+		64E834132E954FA30053CB54 /* TrainingDurationOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingDurationOption.swift; sourceTree = "<group>"; };
+		64E834152E954FBD0053CB54 /* SaveButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveButton.swift; sourceTree = "<group>"; };
+		64E834172E954FC60053CB54 /* PositionPickerSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PositionPickerSection.swift; sourceTree = "<group>"; };
+		64E834192E954FD00053CB54 /* TextFieldSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldSection.swift; sourceTree = "<group>"; };
+		64E8341B2E954FDA0053CB54 /* PhotoSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoSection.swift; sourceTree = "<group>"; };
+		64E8341D2E954FE40053CB54 /* CustomNavigationBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomNavigationBar.swift; sourceTree = "<group>"; };
+		64E8341F2E954FED0053CB54 /* PlayerPosition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerPosition.swift; sourceTree = "<group>"; };
+		64E834212E954FFD0053CB54 /* TrainingScheduleSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingScheduleSection.swift; sourceTree = "<group>"; };
+		64E834232E9550070053CB54 /* TrainingCardViewNonObserved.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingCardViewNonObserved.swift; sourceTree = "<group>"; };
+		64E834252E9550100053CB54 /* TeamRosterSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamRosterSection.swift; sourceTree = "<group>"; };
+		64E834272E95501A0053CB54 /* PlayerCardViewNonObserved.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerCardViewNonObserved.swift; sourceTree = "<group>"; };
+		64E834292E95506D0053CB54 /* PlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderView.swift; sourceTree = "<group>"; };
+		64E8342B2E9550760053CB54 /* DateHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateHelpers.swift; sourceTree = "<group>"; };
+		64E8342D2E95507F0053CB54 /* TeamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamView.swift; sourceTree = "<group>"; };
+		64E8342F2E9550890053CB54 /* TeamViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamViewModel.swift; sourceTree = "<group>"; };
+		64E834312E9550940053CB54 /* OnboardingStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingStep.swift; sourceTree = "<group>"; };
+		64E834332E95509F0053CB54 /* DrillCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrillCategory.swift; sourceTree = "<group>"; };
+		64E834352E9550AC0053CB54 /* Color.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Color.swift; sourceTree = "<group>"; };
+		64E834372E9550B70053CB54 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
+		64E834392E9550C00053CB54 /* TabBarItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarItem.swift; sourceTree = "<group>"; };
+		64E8343B2E9550C90053CB54 /* CustomTabBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTabBarView.swift; sourceTree = "<group>"; };
+		64E8343D2E9550D20053CB54 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		64E8343F2E9550DB0053CB54 /* IniterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IniterView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		64E833BC2E954DF80053CB54 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				64E833EC2E954E6F0053CB54 /* RealmSwift in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		64E833B62E954DF80053CB54 = {
+			isa = PBXGroup;
+			children = (
+				64E833E02E954E0B0053CB54 /* FootballProjectApp */,
+				64E833C02E954DF80053CB54 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		64E833C02E954DF80053CB54 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				64E833BF2E954DF80053CB54 /* FootballProjectApp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		64E833E02E954E0B0053CB54 /* FootballProjectApp */ = {
+			isa = PBXGroup;
+			children = (
+				64E833E92E954E190053CB54 /* MainFolder */,
+				64E833E82E954E100053CB54 /* AppDelegate */,
+				64E833D82E954E0B0053CB54 /* Assets.xcassets */,
+				64E833D92E954E0B0053CB54 /* Info.plist */,
+				64E833DB2E954E0B0053CB54 /* LaunchScreen.storyboard */,
+				64E833DD2E954E0B0053CB54 /* Main.storyboard */,
+			);
+			path = FootballProjectApp;
+			sourceTree = "<group>";
+		};
+		64E833E82E954E100053CB54 /* AppDelegate */ = {
+			isa = PBXGroup;
+			children = (
+				64E833D72E954E0B0053CB54 /* AppDelegate.swift */,
+				64E833DE2E954E0B0053CB54 /* SceneDelegate.swift */,
+				64E833DF2E954E0B0053CB54 /* ViewController.swift */,
+			);
+			path = AppDelegate;
+			sourceTree = "<group>";
+		};
+		64E833E92E954E190053CB54 /* MainFolder */ = {
+			isa = PBXGroup;
+			children = (
+				64E833EF2E954EBD0053CB54 /* SettingsViewModel.swift */,
+				64E833F12E954ED20053CB54 /* SettingsView.swift */,
+				64E833F32E954EDB0053CB54 /* TimerViewModel.swift */,
+				64E833F52E954EFA0053CB54 /* TimerView.swift */,
+				64E833F72E954F0A0053CB54 /* AddEditDrillViewModel.swift */,
+				64E833F92E954F150053CB54 /* AddEditDrillView.swift */,
+				64E833FB2E954F1D0053CB54 /* DrillDetailsViewModel.swift */,
+				64E833FD2E954F280053CB54 /* DrillDetailsView.swift */,
+				64E833FF2E954F310053CB54 /* DrillLibraryViewModel.swift */,
+				64E834012E954F390053CB54 /* CustomSegmentedControl.swift */,
+				64E834032E954F420053CB54 /* DrillCardView.swift */,
+				64E834052E954F4D0053CB54 /* DrillLibraryView.swift */,
+				64E834072E954F560053CB54 /* StrategyToken.swift */,
+				64E834092E954F600053CB54 /* AddStrategyTokenView.swift */,
+				64E8340B2E954F680053CB54 /* DraggableStrategyTokenView.swift */,
+				64E8340D2E954F710053CB54 /* StrategyBoardView.swift */,
+				64E8340F2E954F7A0053CB54 /* TrainingDetailsViewModel.swift */,
+				64E834112E954F880053CB54 /* TrainingDetailsView.swift */,
+				64E834132E954FA30053CB54 /* TrainingDurationOption.swift */,
+				64E834152E954FBD0053CB54 /* SaveButton.swift */,
+				64E834172E954FC60053CB54 /* PositionPickerSection.swift */,
+				64E834192E954FD00053CB54 /* TextFieldSection.swift */,
+				64E8341B2E954FDA0053CB54 /* PhotoSection.swift */,
+				64E8341D2E954FE40053CB54 /* CustomNavigationBar.swift */,
+				64E8341F2E954FED0053CB54 /* PlayerPosition.swift */,
+				64E834212E954FFD0053CB54 /* TrainingScheduleSection.swift */,
+				64E834232E9550070053CB54 /* TrainingCardViewNonObserved.swift */,
+				64E834252E9550100053CB54 /* TeamRosterSection.swift */,
+				64E834272E95501A0053CB54 /* PlayerCardViewNonObserved.swift */,
+				64E834292E95506D0053CB54 /* PlaceholderView.swift */,
+				64E8342B2E9550760053CB54 /* DateHelpers.swift */,
+				64E8342D2E95507F0053CB54 /* TeamView.swift */,
+				64E8342F2E9550890053CB54 /* TeamViewModel.swift */,
+				64E834312E9550940053CB54 /* OnboardingStep.swift */,
+				64E834332E95509F0053CB54 /* DrillCategory.swift */,
+				64E834352E9550AC0053CB54 /* Color.swift */,
+				64E834372E9550B70053CB54 /* ImagePicker.swift */,
+				64E834392E9550C00053CB54 /* TabBarItem.swift */,
+				64E8343B2E9550C90053CB54 /* CustomTabBarView.swift */,
+				64E8343D2E9550D20053CB54 /* MainTabView.swift */,
+				64E8343F2E9550DB0053CB54 /* IniterView.swift */,
+			);
+			path = MainFolder;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		64E833BE2E954DF80053CB54 /* FootballProjectApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 64E833D22E954DFA0053CB54 /* Build configuration list for PBXNativeTarget "FootballProjectApp" */;
+			buildPhases = (
+				64E833BB2E954DF80053CB54 /* Sources */,
+				64E833BC2E954DF80053CB54 /* Frameworks */,
+				64E833BD2E954DF80053CB54 /* Resources */,
+				64E833EE2E954E740053CB54 /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FootballProjectApp;
+			packageProductDependencies = (
+				64E833EB2E954E6F0053CB54 /* RealmSwift */,
+			);
+			productName = FootballProjectApp;
+			productReference = 64E833BF2E954DF80053CB54 /* FootballProjectApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		64E833B72E954DF80053CB54 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1630;
+				LastUpgradeCheck = 1630;
+				TargetAttributes = {
+					64E833BE2E954DF80053CB54 = {
+						CreatedOnToolsVersion = 16.3;
+					};
+				};
+			};
+			buildConfigurationList = 64E833BA2E954DF80053CB54 /* Build configuration list for PBXProject "FootballProjectApp" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 64E833B62E954DF80053CB54;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				64E833EA2E954E6F0053CB54 /* XCRemoteSwiftPackageReference "realm-swift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 64E833C02E954DF80053CB54 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				64E833BE2E954DF80053CB54 /* FootballProjectApp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		64E833BD2E954DF80053CB54 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				64E833E42E954E0B0053CB54 /* Assets.xcassets in Resources */,
+				64E833E62E954E0B0053CB54 /* LaunchScreen.storyboard in Resources */,
+				64E833E72E954E0B0053CB54 /* Main.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		64E833BB2E954DF80053CB54 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				64E834142E954FA30053CB54 /* TrainingDurationOption.swift in Sources */,
+				64E834402E9550DB0053CB54 /* IniterView.swift in Sources */,
+				64E834282E95501A0053CB54 /* PlayerCardViewNonObserved.swift in Sources */,
+				64E8340C2E954F680053CB54 /* DraggableStrategyTokenView.swift in Sources */,
+				64E8340A2E954F600053CB54 /* AddStrategyTokenView.swift in Sources */,
+				64E8341E2E954FE40053CB54 /* CustomNavigationBar.swift in Sources */,
+				64E834222E954FFD0053CB54 /* TrainingScheduleSection.swift in Sources */,
+				64E834262E9550100053CB54 /* TeamRosterSection.swift in Sources */,
+				64E8342C2E9550760053CB54 /* DateHelpers.swift in Sources */,
+				64E833F82E954F0A0053CB54 /* AddEditDrillViewModel.swift in Sources */,
+				64E833F62E954EFA0053CB54 /* TimerView.swift in Sources */,
+				64E834082E954F560053CB54 /* StrategyToken.swift in Sources */,
+				64E834002E954F310053CB54 /* DrillLibraryViewModel.swift in Sources */,
+				64E8342E2E95507F0053CB54 /* TeamView.swift in Sources */,
+				64E834322E9550940053CB54 /* OnboardingStep.swift in Sources */,
+				64E833F22E954ED20053CB54 /* SettingsView.swift in Sources */,
+				64E834202E954FED0053CB54 /* PlayerPosition.swift in Sources */,
+				64E8341C2E954FDA0053CB54 /* PhotoSection.swift in Sources */,
+				64E834362E9550AC0053CB54 /* Color.swift in Sources */,
+				64E834122E954F880053CB54 /* TrainingDetailsView.swift in Sources */,
+				64E834302E9550890053CB54 /* TeamViewModel.swift in Sources */,
+				64E833E12E954E0B0053CB54 /* AppDelegate.swift in Sources */,
+				64E8343C2E9550C90053CB54 /* CustomTabBarView.swift in Sources */,
+				64E833E22E954E0B0053CB54 /* SceneDelegate.swift in Sources */,
+				64E834342E95509F0053CB54 /* DrillCategory.swift in Sources */,
+				64E834162E954FBD0053CB54 /* SaveButton.swift in Sources */,
+				64E8340E2E954F710053CB54 /* StrategyBoardView.swift in Sources */,
+				64E833E32E954E0B0053CB54 /* ViewController.swift in Sources */,
+				64E8342A2E95506D0053CB54 /* PlaceholderView.swift in Sources */,
+				64E8343A2E9550C00053CB54 /* TabBarItem.swift in Sources */,
+				64E834182E954FC60053CB54 /* PositionPickerSection.swift in Sources */,
+				64E833F42E954EDB0053CB54 /* TimerViewModel.swift in Sources */,
+				64E834022E954F390053CB54 /* CustomSegmentedControl.swift in Sources */,
+				64E834062E954F4D0053CB54 /* DrillLibraryView.swift in Sources */,
+				64E833FC2E954F1D0053CB54 /* DrillDetailsViewModel.swift in Sources */,
+				64E8341A2E954FD00053CB54 /* TextFieldSection.swift in Sources */,
+				64E834242E9550070053CB54 /* TrainingCardViewNonObserved.swift in Sources */,
+				64E833FE2E954F280053CB54 /* DrillDetailsView.swift in Sources */,
+				64E833FA2E954F150053CB54 /* AddEditDrillView.swift in Sources */,
+				64E834042E954F420053CB54 /* DrillCardView.swift in Sources */,
+				64E8343E2E9550D20053CB54 /* MainTabView.swift in Sources */,
+				64E834382E9550B70053CB54 /* ImagePicker.swift in Sources */,
+				64E833F02E954EBD0053CB54 /* SettingsViewModel.swift in Sources */,
+				64E834102E954F7A0053CB54 /* TrainingDetailsViewModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		64E833DB2E954E0B0053CB54 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				64E833DA2E954E0B0053CB54 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		64E833DD2E954E0B0053CB54 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				64E833DC2E954E0B0053CB54 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		64E833D32E954DFA0053CB54 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FootballProjectApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Team Tactix";
+				INFOPLIST_KEY_NSCameraUsageDescription = "The app needs camera access so you can add photos of your team.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				IPHONEOS_DEPLOYMENT_TARGET = 16;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.TeamTactixApp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		64E833D42E954DFA0053CB54 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FootballProjectApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Team Tactix";
+				INFOPLIST_KEY_NSCameraUsageDescription = "The app needs camera access so you can add photos of your team.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				IPHONEOS_DEPLOYMENT_TARGET = 16;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.TeamTactixApp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		64E833D52E954DFA0053CB54 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		64E833D62E954DFA0053CB54 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		64E833BA2E954DF80053CB54 /* Build configuration list for PBXProject "FootballProjectApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				64E833D52E954DFA0053CB54 /* Debug */,
+				64E833D62E954DFA0053CB54 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		64E833D22E954DFA0053CB54 /* Build configuration list for PBXNativeTarget "FootballProjectApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				64E833D32E954DFA0053CB54 /* Debug */,
+				64E833D42E954DFA0053CB54 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		64E833EA2E954E6F0053CB54 /* XCRemoteSwiftPackageReference "realm-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/realm/realm-swift";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		64E833EB2E954E6F0053CB54 /* RealmSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 64E833EA2E954E6F0053CB54 /* XCRemoteSwiftPackageReference "realm-swift" */;
+			productName = RealmSwift;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 64E833B72E954DF80053CB54 /* Project object */;
+}
