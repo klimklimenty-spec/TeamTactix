@@ -23,11 +23,19 @@ struct MainTabView: View {
             Group {
                 switch selectedTab {
                 case .team:
-                    TeamView()
+                    if #available(iOS 16.0, *) {
+                        TeamView()
+                    } else {
+                        // Fallback on earlier versions
+                    }
                 case .strategy:
                     StrategyBoardView()
                 case .drills:
-                    DrillLibraryView()
+                    if #available(iOS 15.0, *) {
+                        DrillLibraryView()
+                    } else {
+                        // Fallback on earlier versions
+                    }
                 case .settings:
                     SettingsView()
                 }
@@ -46,7 +54,11 @@ struct MainTabView: View {
             }
         }
         .fullScreenCover(isPresented: $isShown) {
-            OnboardingView()
+            if #available(iOS 15.0, *) {
+                OnboardingView()
+            } else {
+                // Fallback on earlier versions
+            }
         }
     }
 }

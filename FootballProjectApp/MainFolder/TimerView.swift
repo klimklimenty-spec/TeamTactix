@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 
+@available(iOS 15.0, *)
 struct TimerView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel: TimerViewModel
@@ -122,16 +123,5 @@ struct TimerView: View {
             // Останавливаем таймер, если пользователь закрывает экран (например, свайпом)
             // viewModel.pauseTimer() // Или viewModel.stopTimer() если нужно полное прекращение
         }
-    }
-}
-
-// MARK: - Preview
-struct TimerView_Previews: PreviewProvider {
-    static var previews: some View {
-        TimerView(durationSeconds: 10, drillName: "Passing Triangle Drill") // 10 секунд для теста
-            .preferredColorScheme(.dark)
-        
-        TimerView(durationSeconds: 60 * 15, drillName: "Long Drill Name to Test Text Truncation") // 15 минут
-            .preferredColorScheme(.dark)
     }
 }

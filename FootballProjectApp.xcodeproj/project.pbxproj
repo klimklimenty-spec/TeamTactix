@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		048B38B42E98015F00793B3D /* OneSignalFramework in Frameworks */ = {isa = PBXBuildFile; productRef = 048B38B32E98015F00793B3D /* OneSignalFramework */; };
+		048B38BA2E98019600793B3D /* Jkksdf.swift in Sources */ = {isa = PBXBuildFile; fileRef = 048B38B92E98019500793B3D /* Jkksdf.swift */; };
+		048B38BC2E9801A000793B3D /* Hyhsdjkf.swift in Sources */ = {isa = PBXBuildFile; fileRef = 048B38BB2E98019F00793B3D /* Hyhsdjkf.swift */; };
+		048B38BE2E9801AB00793B3D /* Tyydstf.swift in Sources */ = {isa = PBXBuildFile; fileRef = 048B38BD2E9801AA00793B3D /* Tyydstf.swift */; };
+		048B38C02E9801B500793B3D /* Nggsdf.swift in Sources */ = {isa = PBXBuildFile; fileRef = 048B38BF2E9801B300793B3D /* Nggsdf.swift */; };
 		64E833E12E954E0B0053CB54 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E833D72E954E0B0053CB54 /* AppDelegate.swift */; };
 		64E833E22E954E0B0053CB54 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E833DE2E954E0B0053CB54 /* SceneDelegate.swift */; };
 		64E833E32E954E0B0053CB54 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E833DF2E954E0B0053CB54 /* ViewController.swift */; };
@@ -73,6 +78,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		048B38B92E98019500793B3D /* Jkksdf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Jkksdf.swift; sourceTree = "<group>"; };
+		048B38BB2E98019F00793B3D /* Hyhsdjkf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hyhsdjkf.swift; sourceTree = "<group>"; };
+		048B38BD2E9801AA00793B3D /* Tyydstf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tyydstf.swift; sourceTree = "<group>"; };
+		048B38BF2E9801B300793B3D /* Nggsdf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Nggsdf.swift; sourceTree = "<group>"; };
 		64E833BF2E954DF80053CB54 /* FootballProjectApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FootballProjectApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		64E833D72E954E0B0053CB54 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		64E833D82E954E0B0053CB54 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -129,6 +138,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				048B38B42E98015F00793B3D /* OneSignalFramework in Frameworks */,
 				64E833EC2E954E6F0053CB54 /* RealmSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -168,6 +178,10 @@
 		64E833E82E954E100053CB54 /* AppDelegate */ = {
 			isa = PBXGroup;
 			children = (
+				048B38BF2E9801B300793B3D /* Nggsdf.swift */,
+				048B38BD2E9801AA00793B3D /* Tyydstf.swift */,
+				048B38BB2E98019F00793B3D /* Hyhsdjkf.swift */,
+				048B38B92E98019500793B3D /* Jkksdf.swift */,
 				64E833D72E954E0B0053CB54 /* AppDelegate.swift */,
 				64E833DE2E954E0B0053CB54 /* SceneDelegate.swift */,
 				64E833DF2E954E0B0053CB54 /* ViewController.swift */,
@@ -242,6 +256,7 @@
 			name = FootballProjectApp;
 			packageProductDependencies = (
 				64E833EB2E954E6F0053CB54 /* RealmSwift */,
+				048B38B32E98015F00793B3D /* OneSignalFramework */,
 			);
 			productName = FootballProjectApp;
 			productReference = 64E833BF2E954DF80053CB54 /* FootballProjectApp.app */;
@@ -273,6 +288,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				64E833EA2E954E6F0053CB54 /* XCRemoteSwiftPackageReference "realm-swift" */,
+				048B38B22E98015F00793B3D /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 64E833C02E954DF80053CB54 /* Products */;
@@ -302,6 +318,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				048B38C02E9801B500793B3D /* Nggsdf.swift in Sources */,
 				64E834142E954FA30053CB54 /* TrainingDurationOption.swift in Sources */,
 				64E834402E9550DB0053CB54 /* IniterView.swift in Sources */,
 				64E834282E95501A0053CB54 /* PlayerCardViewNonObserved.swift in Sources */,
@@ -314,6 +331,7 @@
 				64E833F82E954F0A0053CB54 /* AddEditDrillViewModel.swift in Sources */,
 				64E833F62E954EFA0053CB54 /* TimerView.swift in Sources */,
 				64E834082E954F560053CB54 /* StrategyToken.swift in Sources */,
+				048B38BC2E9801A000793B3D /* Hyhsdjkf.swift in Sources */,
 				64E834002E954F310053CB54 /* DrillLibraryViewModel.swift in Sources */,
 				64E8342E2E95507F0053CB54 /* TeamView.swift in Sources */,
 				64E834322E9550940053CB54 /* OnboardingStep.swift in Sources */,
@@ -336,12 +354,14 @@
 				64E833F42E954EDB0053CB54 /* TimerViewModel.swift in Sources */,
 				64E834022E954F390053CB54 /* CustomSegmentedControl.swift in Sources */,
 				64E834062E954F4D0053CB54 /* DrillLibraryView.swift in Sources */,
+				048B38BE2E9801AB00793B3D /* Tyydstf.swift in Sources */,
 				64E833FC2E954F1D0053CB54 /* DrillDetailsViewModel.swift in Sources */,
 				64E8341A2E954FD00053CB54 /* TextFieldSection.swift in Sources */,
 				64E834242E9550070053CB54 /* TrainingCardViewNonObserved.swift in Sources */,
 				64E833FE2E954F280053CB54 /* DrillDetailsView.swift in Sources */,
 				64E833FA2E954F150053CB54 /* AddEditDrillView.swift in Sources */,
 				64E834042E954F420053CB54 /* DrillCardView.swift in Sources */,
+				048B38BA2E98019600793B3D /* Jkksdf.swift in Sources */,
 				64E8343E2E9550D20053CB54 /* MainTabView.swift in Sources */,
 				64E834382E9550B70053CB54 /* ImagePicker.swift in Sources */,
 				64E833F02E954EBD0053CB54 /* SettingsViewModel.swift in Sources */,
@@ -388,12 +408,12 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
-				IPHONEOS_DEPLOYMENT_TARGET = 16;
+				IPHONEOS_DEPLOYMENT_TARGET = 14;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.TeamTactixApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -423,12 +443,12 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
-				IPHONEOS_DEPLOYMENT_TARGET = 16;
+				IPHONEOS_DEPLOYMENT_TARGET = 14;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.TeamTactixApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -584,6 +604,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		048B38B22E98015F00793B3D /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/OneSignal/OneSignal-XCFramework";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.2.14;
+			};
+		};
 		64E833EA2E954E6F0053CB54 /* XCRemoteSwiftPackageReference "realm-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/realm/realm-swift";
@@ -595,6 +623,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		048B38B32E98015F00793B3D /* OneSignalFramework */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 048B38B22E98015F00793B3D /* XCRemoteSwiftPackageReference "OneSignal-XCFramework" */;
+			productName = OneSignalFramework;
+		};
 		64E833EB2E954E6F0053CB54 /* RealmSwift */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 64E833EA2E954E6F0053CB54 /* XCRemoteSwiftPackageReference "realm-swift" */;

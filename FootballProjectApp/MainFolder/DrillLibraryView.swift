@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 
+@available(iOS 15.0, *)
 struct DrillLibraryView: View {
     @StateObject private var viewModel = DrillLibraryViewModel()
     @State private var showingAddDrillSheet = false // Для модального окна добавления упражнения
@@ -52,33 +53,37 @@ struct DrillLibraryView: View {
                     .padding(.bottom, 20)
 
                 // --- Drills List / Grid ---
-                ScrollView {
-                    if viewModel.filteredDrills.isEmpty && !viewModel.searchText.isEmpty {
-                         noSearchResultsView()
-                            .padding(.top, 30)
-                    } else if viewModel.filteredDrills.isEmpty && viewModel.allDrills.contains(where: { $0.category == viewModel.selectedCategory }) {
-                        // Категория выбрана, но в ней (пока) нет упражнений или они отфильтрованы поиском
-                        noDrillsInCategoryView(category: viewModel.selectedCategory)
-                            .padding(.top, 30)
-                    } else if viewModel.filteredDrills.isEmpty && viewModel.searchText.isEmpty {
-                        // Если вообще нет упражнений в этой категории (даже без поиска)
-                         noDrillsInCategoryView(category: viewModel.selectedCategory)
-                            .padding(.top, 30)
-                    }
-                    else {
-                        LazyVGrid(columns: columns, spacing: 20) {
-                            ForEach(viewModel.filteredDrills) { drill in
-                                DrillCardView(drill: drill)
-                                    .onTapGesture {
-                                        self.selectedDrillForDetails = drill
-                                    }
-                            }
+                if #available(iOS 16.0, *) {
+                    ScrollView {
+                        if viewModel.filteredDrills.isEmpty && !viewModel.searchText.isEmpty {
+                            noSearchResultsView()
+                                .padding(.top, 30)
+                        } else if viewModel.filteredDrills.isEmpty && viewModel.allDrills.contains(where: { $0.category == viewModel.selectedCategory }) {
+                            // Категория выбрана, но в ней (пока) нет упражнений или они отфильтрованы поиском
+                            noDrillsInCategoryView(category: viewModel.selectedCategory)
+                                .padding(.top, 30)
+                        } else if viewModel.filteredDrills.isEmpty && viewModel.searchText.isEmpty {
+                            // Если вообще нет упражнений в этой категории (даже без поиска)
+                            noDrillsInCategoryView(category: viewModel.selectedCategory)
+                                .padding(.top, 30)
                         }
-                        .padding(.horizontal, 20)
-                        .padding(.bottom, 140) // Отступ снизу для скролла
+                        else {
+                            LazyVGrid(columns: columns, spacing: 20) {
+                                ForEach(viewModel.filteredDrills) { drill in
+                                    DrillCardView(drill: drill)
+                                        .onTapGesture {
+                                            self.selectedDrillForDetails = drill
+                                        }
+                                }
+                            }
+                            .padding(.horizontal, 20)
+                            .padding(.bottom, 140) // Отступ снизу для скролла
+                        }
                     }
+                    .scrollIndicators(.hidden)
+                } else {
+                    // Fallback on earlier versions
                 }
-                .scrollIndicators(.hidden)
             }
         }
         .fullScreenCover(item: $selectedDrillForDetails) { drill in
@@ -169,22 +174,5 @@ struct DrillLibraryView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
         }
-    }
-}
-
-// DrillObject должен быть Identifiable для ForEach и .fullScreenCover(item:).
-// Он уже ObjectKeyIdentifiable, что должно быть достаточно.
-
-// MARK: - Preview
-struct DrillLibraryView_Previews: PreviewProvider {
-    static var previews: some View {
-        // Для превью хорошо бы иметь моковый Realm или ViewModel
-        // Либо просто запускать на симуляторе после populateInitialDrillsIfNeeded()
-        DrillLibraryView()
-            .preferredColorScheme(.dark)
-            .onAppear {
-                 // Убедитесь, что RealmManager инициализирован для превью, если нужно
-                 // RealmManager.shared.populateInitialDrillsIfNeeded() // Может вызвать проблемы в Preview
-            }
     }
 }

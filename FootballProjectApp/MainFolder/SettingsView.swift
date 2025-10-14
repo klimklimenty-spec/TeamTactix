@@ -20,76 +20,84 @@ struct SettingsView: View {
     }
 
     var body: some View {
-        ZStack {
-            Color.appBackgroundDark.ignoresSafeArea()
-
-            VStack(alignment: .leading, spacing: 0) {
-                // --- Header ---
-                Text("Settings")
-                    .font(.system(size: 28, weight: .bold))
-                    .foregroundColor(.appTextWhite)
-                    .padding(.horizontal, 20)
-                    .padding(.top, 20)
-                    .padding(.bottom, 25)
-                   // .frame(height: 56 + (keyWindowSafeAreaInsets.top > 0 ? keyWindowSafeAreaInsets.top + 5 : 20) , alignment: .bottomLeading)
-
-
-                // --- Settings Rows ---
-                VStack(spacing: 12) {
-                    settingsRow(iconName: "star.fill", title: "Rate This App", action: viewModel.rateApp)
+        if #available(iOS 15.0, *) {
+            ZStack {
+                Color.appBackgroundDark.ignoresSafeArea()
+                
+                VStack(alignment: .leading, spacing: 0) {
+                    // --- Header ---
+                    Text("Settings")
+                        .font(.system(size: 28, weight: .bold))
+                        .foregroundColor(.appTextWhite)
+                        .padding(.horizontal, 20)
+                        .padding(.top, 20)
+                        .padding(.bottom, 25)
+                    // .frame(height: 56 + (keyWindowSafeAreaInsets.top > 0 ? keyWindowSafeAreaInsets.top + 5 : 20) , alignment: .bottomLeading)
                     
-                    settingsRow(iconName: "square.and.arrow.up.fill", title: "Share This App") {
-                        if appShareURL != nil {
-                            showShareSheet = true
-                        } else {
-                            print("App share URL is not set.")
+                    
+                    // --- Settings Rows ---
+                    VStack(spacing: 12) {
+                        settingsRow(iconName: "star.fill", title: "Rate This App", action: viewModel.rateApp)
+                        
+                        settingsRow(iconName: "square.and.arrow.up.fill", title: "Share This App") {
+                            if appShareURL != nil {
+                                showShareSheet = true
+                            } else {
+                                print("App share URL is not set.")
+                            }
+                        }
+                        
+                        settingsRow(iconName: "shield.lefthalf.filled", title: "Privacy Policy", action: viewModel.openPrivacyPolicy)
+                        
+                        settingsRow(iconName: "trash.fill", title: "Delete All Data", titleColor: .appSettingsDeleteText) {
+                            viewModel.showDeleteConfirmation = true
                         }
                     }
+                    .padding(.horizontal, 20)
                     
-                    settingsRow(iconName: "shield.lefthalf.filled", title: "Privacy Policy", action: viewModel.openPrivacyPolicy)
+                    Spacer()
                     
-                    settingsRow(iconName: "trash.fill", title: "Delete All Data", titleColor: .appSettingsDeleteText) {
-                        viewModel.showDeleteConfirmation = true
-                    }
-                }
-                .padding(.horizontal, 20)
-
-                Spacer()
-
-                // --- App Version ---
-                Text(viewModel.appVersion)
-                    .font(.system(size: 12))
-                    .foregroundColor(.appSettingsVersionText)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .padding(.bottom, 140)
-                
-                Spacer()
-            }
-        }
-        .sheet(isPresented: $showShareSheet) {
-            if let url = appShareURL {
-                ActivityView(activityItems: ["Check out X Football Trainer!", url])
-            }
-        }
-        .sheet(isPresented: $viewModel.showPrivacyPolicySheet) {
-            PrivacyPolicyView() // Отдельный View для текста политики
-        }
-        .alert("Delete All Data", isPresented: $viewModel.showDeleteConfirmation) {
-            Button("Cancel", role: .cancel) { }
-            Button("Delete", role: .destructive) {
-                viewModel.deleteAllData { success in
-                    if success {
-                        // Можно показать еще один alert об успехе или просто выйти/перезагрузить UI
-                        print("Data deletion initiated.")
-                        // Возможно, потребуется перезапустить приложение или сбросить состояние UI
-                    } else {
-                        // Показать alert об ошибке удаления
-                        print("Data deletion failed.")
-                    }
+                    // --- App Version ---
+                    Text(viewModel.appVersion)
+                        .font(.system(size: 12))
+                        .foregroundColor(.appSettingsVersionText)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.bottom, 140)
+                    
+                    Spacer()
                 }
             }
-        } message: {
-            Text("Are you sure you want to delete all app data? This action cannot be undone and will reset the app to its initial state.")
+            .sheet(isPresented: $showShareSheet) {
+                if let url = appShareURL {
+                    ActivityView(activityItems: ["Check out X Football Trainer!", url])
+                }
+            }
+            .sheet(isPresented: $viewModel.showPrivacyPolicySheet) {
+                if #available(iOS 16.0, *) {
+                    PrivacyPolicyView()
+                } else {
+                    // Fallback on earlier versions
+                } // Отдельный View для текста политики
+            }
+            .alert("Delete All Data", isPresented: $viewModel.showDeleteConfirmation) {
+                Button("Cancel", role: .cancel) { }
+                Button("Delete", role: .destructive) {
+                    viewModel.deleteAllData { success in
+                        if success {
+                            // Можно показать еще один alert об успехе или просто выйти/перезагрузить UI
+                            print("Data deletion initiated.")
+                            // Возможно, потребуется перезапустить приложение или сбросить состояние UI
+                        } else {
+                            // Показать alert об ошибке удаления
+                            print("Data deletion failed.")
+                        }
+                    }
+                }
+            } message: {
+                Text("Are you sure you want to delete all app data? This action cannot be undone and will reset the app to its initial state.")
+            }
+        } else {
+            // Fallback on earlier versions
         }
     }
 
@@ -133,6 +141,7 @@ struct ActivityView: UIViewControllerRepresentable {
 }
 
 // Простой View для отображения Privacy Policy (можно улучшить)
+@available(iOS 16.0, *)
 struct PrivacyPolicyView: View {
     @Environment(\.dismiss) var dismiss
 

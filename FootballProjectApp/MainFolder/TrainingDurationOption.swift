@@ -25,6 +25,7 @@ let commonTrainingDurations: [TrainingDurationOption] = [
 
 import SwiftUI
 
+@available(iOS 15.0, *)
 struct AddTrainingView: View {
     @Environment(\.dismiss) var dismiss
     
@@ -95,86 +96,94 @@ struct AddTrainingView: View {
             .foregroundColor(.appTextWhite)
         }
         .sheet(isPresented: $showingDatePickerSheet) {
-            VStack {
-                Text("Select Date")
-                    .font(.headline)
+            if #available(iOS 16.0, *) {
+                VStack {
+                    Text("Select Date")
+                        .font(.headline)
+                        .padding()
+                    DatePicker(
+                        "Training Date",
+                        selection: $selectedDate,
+                        displayedComponents: .date
+                    )
+                    .datePickerStyle(.graphical)
+                    .labelsHidden()
+                    // .colorInvert()
+                    .background(Color.appBackgroundDark.opacity(0.9))
+                    .cornerRadius(12)
                     .padding()
-                DatePicker(
-                    "Training Date",
-                    selection: $selectedDate,
-                    displayedComponents: .date
-                )
-                .datePickerStyle(.graphical)
-                .labelsHidden()
-               // .colorInvert()
-                .background(Color.appBackgroundDark.opacity(0.9))
-                .cornerRadius(12)
-                .padding()
-                .accentColor(.appBlueAccent)
-                .preferredColorScheme(.dark)
-
-                Button("Done") {
-                    let calendar = Calendar.current
-                    let timeComponents = calendar.dateComponents([.hour, .minute], from: selectedTime)
-                    if let newSelectedTime = calendar.date(bySettingHour: timeComponents.hour ?? 9,
-                                                           minute: timeComponents.minute ?? 0,
-                                                           second: 0,
-                                                           of: selectedDate) {
-                        selectedTime = newSelectedTime
+                    .accentColor(.appBlueAccent)
+                    .preferredColorScheme(.dark)
+                    
+                    Button("Done") {
+                        let calendar = Calendar.current
+                        let timeComponents = calendar.dateComponents([.hour, .minute], from: selectedTime)
+                        if let newSelectedTime = calendar.date(bySettingHour: timeComponents.hour ?? 9,
+                                                               minute: timeComponents.minute ?? 0,
+                                                               second: 0,
+                                                               of: selectedDate) {
+                            selectedTime = newSelectedTime
+                        }
+                        showingDatePickerSheet = false
                     }
-                    showingDatePickerSheet = false
+                    .padding()
+                    .frame(maxWidth: .infinity)
+                    .background(Color.appBlueAccent)
+                    .foregroundColor(.appButtonText)
+                    .cornerRadius(10)
+                    .padding(.horizontal)
+                    
+                    Spacer()
                 }
-                .padding()
-                .frame(maxWidth: .infinity)
-                .background(Color.appBlueAccent)
-                .foregroundColor(.appButtonText)
-                .cornerRadius(10)
-                .padding(.horizontal)
-                
-                Spacer()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color.appBackgroundDark.edgesIgnoringSafeArea(.all))
+                .presentationDetents([.height(550)])
+            } else {
+                // Fallback on earlier versions
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.appBackgroundDark.edgesIgnoringSafeArea(.all))
-            .presentationDetents([.height(550)])
         }
         .sheet(isPresented: $showingTimePickerSheet) {
-            VStack {
-                Text("Select Time")
-                    .font(.headline)
+            if #available(iOS 16.0, *) {
+                VStack {
+                    Text("Select Time")
+                        .font(.headline)
+                        .padding()
+                    DatePicker(
+                        "Training Time",
+                        selection: $selectedTime,
+                        displayedComponents: .hourAndMinute
+                    )
+                    .datePickerStyle(.wheel)
+                    .labelsHidden()
+                    // .colorInvert()
+                    .background(Color.appBackgroundDark.opacity(0.9))
+                    .cornerRadius(12)
                     .padding()
-                DatePicker(
-                    "Training Time",
-                    selection: $selectedTime,
-                    displayedComponents: .hourAndMinute
-                )
-                .datePickerStyle(.wheel)
-                .labelsHidden()
-               // .colorInvert()
-                .background(Color.appBackgroundDark.opacity(0.9))
-                .cornerRadius(12)
-                .padding()
-
-                Button("Done") {
-                    let calendar = Calendar.current
-                    let timeComponents = calendar.dateComponents([.hour, .minute], from: selectedTime)
-                    if let newSelectedTimeWithCorrectDate = calendar.date(bySettingHour: timeComponents.hour ?? 9,
-                                                                        minute: timeComponents.minute ?? 0,
-                                                                        second: 0,
-                                                                        of: selectedDate) {
-                        selectedTime = newSelectedTimeWithCorrectDate
+                    
+                    Button("Done") {
+                        let calendar = Calendar.current
+                        let timeComponents = calendar.dateComponents([.hour, .minute], from: selectedTime)
+                        if let newSelectedTimeWithCorrectDate = calendar.date(bySettingHour: timeComponents.hour ?? 9,
+                                                                              minute: timeComponents.minute ?? 0,
+                                                                              second: 0,
+                                                                              of: selectedDate) {
+                            selectedTime = newSelectedTimeWithCorrectDate
+                        }
+                        showingTimePickerSheet = false
                     }
-                    showingTimePickerSheet = false
+                    .padding()
+                    .frame(maxWidth: .infinity)
+                    .background(Color.appBlueAccent)
+                    .foregroundColor(.appButtonText)
+                    .cornerRadius(10)
+                    .padding(.horizontal)
                 }
-                .padding()
-                .frame(maxWidth: .infinity)
-                .background(Color.appBlueAccent)
-                .foregroundColor(.appButtonText)
-                .cornerRadius(10)
-                .padding(.horizontal)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color.appBackgroundDark.edgesIgnoringSafeArea(.all))
+                .presentationDetents([.height(400)])
+            } else {
+                // Fallback on earlier versions
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.appBackgroundDark.edgesIgnoringSafeArea(.all))
-            .presentationDetents([.height(400)])
         }
     }
 

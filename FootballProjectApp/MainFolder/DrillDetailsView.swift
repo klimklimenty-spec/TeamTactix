@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 
+@available(iOS 15.0, *)
 struct DrillDetailsView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel: DrillDetailsViewModel
@@ -34,37 +35,41 @@ struct DrillDetailsView: View {
                 customNavBar(title: drill.name)
                     .padding(.bottom, 10)
 
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 20) {
-                        // --- Drill Image ---
-                        drillImageSection(imageName: drill.imageName)
-
-                        // --- Info Cards (Duration & Repetitions) ---
-                        HStack(spacing: 16) {
-                            infoCard(
-                                iconName: "clock.fill",
-                                title: "Duration",
-                                value: "\(drill.durationMinutes) minutes"
-                            )
-                            if let repetitions = drill.repetitions, !repetitions.isEmpty {
+                if #available(iOS 16.0, *) {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 20) {
+                            // --- Drill Image ---
+                            drillImageSection(imageName: drill.imageName)
+                            
+                            // --- Info Cards (Duration & Repetitions) ---
+                            HStack(spacing: 16) {
                                 infoCard(
-                                    iconName: "arrow.2.squarepath", // Или "repeat"
-                                    title: "Repetitions",
-                                    value: repetitions
+                                    iconName: "clock.fill",
+                                    title: "Duration",
+                                    value: "\(drill.durationMinutes) minutes"
                                 )
+                                if let repetitions = drill.repetitions, !repetitions.isEmpty {
+                                    infoCard(
+                                        iconName: "arrow.2.squarepath", // Или "repeat"
+                                        title: "Repetitions",
+                                        value: repetitions
+                                    )
+                                }
                             }
-                        }
-                        .padding(.horizontal, 20)
-
-                        // --- Description Section ---
-                        descriptionSection(detailedDescription: drill.detailedDescription)
                             .padding(.horizontal, 20)
-                        
-                        Spacer() // Занимает место перед кнопкой таймера
+                            
+                            // --- Description Section ---
+                            descriptionSection(detailedDescription: drill.detailedDescription)
+                                .padding(.horizontal, 20)
+                            
+                            Spacer() // Занимает место перед кнопкой таймера
+                        }
+                        .padding(.bottom, 20) // Отступ снизу для контента ScrollView
                     }
-                    .padding(.bottom, 20) // Отступ снизу для контента ScrollView
+                    .scrollIndicators(.hidden)
+                } else {
+                    // Fallback on earlier versions
                 }
-                .scrollIndicators(.hidden)
                 
                 // --- Timer Button ---
                 timerButton()
@@ -182,6 +187,7 @@ struct DrillDetailsView: View {
 }
 
 // Вспомогательный View для форматирования текста описания (простой пример)
+@available(iOS 15, *)
 struct FormattedDescriptionView: View {
     let text: String
     
@@ -189,11 +195,15 @@ struct FormattedDescriptionView: View {
         // Этот код просто разбивает текст на строки и применяет стили к ключевым словам.
         // Для полноценного Markdown или сложного форматирования потребуется более мощное решение.
         VStack(alignment: .leading, spacing: 8) {
-            ForEach(text.split(separator: "\n\n"), id: \.self) { paragraph in // Разделяем на параграфы
-                Text(attributedString(for: String(paragraph)))
-                    .font(.system(size: 15, weight: .regular))
-                    .foregroundColor(.appDescriptionTextColor)
-                    .lineSpacing(5)
+            if #available(iOS 16.0, *) {
+                ForEach(text.split(separator: "\n\n"), id: \.self) { paragraph in // Разделяем на параграфы
+                    Text(attributedString(for: String(paragraph)))
+                        .font(.system(size: 15, weight: .regular))
+                        .foregroundColor(.appDescriptionTextColor)
+                        .lineSpacing(5)
+                }
+            } else {
+                // Fallback on earlier versions
             }
         }
     }
@@ -243,7 +253,11 @@ struct DrillDetailsView_Previews: PreviewProvider {
             imageName: nil // Укажите имя изображения, если есть
         )
         
-        DrillDetailsView(drill: sampleDrill)
-            .preferredColorScheme(.dark)
+        if #available(iOS 15.0, *) {
+            DrillDetailsView(drill: sampleDrill)
+                .preferredColorScheme(.dark)
+        } else {
+            // Fallback on earlier versions
+        }
     }
 }

@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+@available(iOS 15.0, *)
 struct TextFieldSection: View {
     let title: String
     let placeholder: String

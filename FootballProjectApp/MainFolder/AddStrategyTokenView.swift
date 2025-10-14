@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 
+@available(iOS 15.0, *)
 struct AddStrategyTokenView: View {
     @Environment(\.dismiss) var dismiss
     var onAddToken: (String, Color) -> Void // Передаем номер и цвет

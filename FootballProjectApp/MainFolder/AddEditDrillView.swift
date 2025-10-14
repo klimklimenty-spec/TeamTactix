@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 
+@available(iOS 15.0, *)
 struct AddEditDrillView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel: AddEditDrillViewModel
@@ -29,65 +30,73 @@ struct AddEditDrillView: View {
 
     var body: some View {
         NavigationView { // Используем NavigationView для заголовка и кнопок
-            ZStack {
-                Color.appBackgroundDark.ignoresSafeArea()
-                
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 20) {
-                        // Drill Name
-                        textFieldSection(title: "Drill Name*", placeholder: "Enter drill name", text: $viewModel.drillName)
-
-                        // Category
-                        categoryPickerSection()
-
-                        // Duration
-                        textFieldSection(title: "Duration (minutes)*", placeholder: "e.g., 15", text: $viewModel.durationMinutesText, keyboardType: .numberPad)
-
-                        // Repetitions
-                        textFieldSection(title: "Repetitions (optional)", placeholder: "e.g., 10-12 reps", text: $viewModel.repetitions)
-                        
-                        // Detailed Description
-                        descriptionTextEditorSection()
-                        
-                        // TODO: Image Picker Section (если нужно будет добавлять/менять картинку)
-
-                        Spacer()
-                    }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 10)
-                    .padding(.bottom, 20)
-                }
-                .scrollIndicators(.hidden)
-                .clipped()
-            }
-            .navigationTitle(viewModel.navigationTitle)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbarColorScheme(.dark, for: .navigationBar) // Для темного фона бара
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Cancel") {
-                        dismiss()
-                    }
-                    .foregroundColor(.appBlueAccent)
-                }
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Save") {
-                        viewModel.saveDrill()
-                    }
-                    .foregroundColor(.appBlueAccent)
-                    .disabled(viewModel.drillName.isEmpty || viewModel.detailedDescription.isEmpty) // Простая проверка
-                }
-            }
-            .alert(isPresented: $viewModel.showAlert) {
-                Alert(
-                    title: Text(viewModel.alertTitle),
-                    message: Text(viewModel.alertMessage),
-                    dismissButton: .default(Text("OK")) {
-                        if viewModel.alertTitle == "Success" {
-                            dismiss() // Закрываем окно после успешного сохранения
+            if #available(iOS 16.0, *) {
+                ZStack {
+                    Color.appBackgroundDark.ignoresSafeArea()
+                    
+                    if #available(iOS 16.0, *) {
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 20) {
+                                // Drill Name
+                                textFieldSection(title: "Drill Name*", placeholder: "Enter drill name", text: $viewModel.drillName)
+                                
+                                // Category
+                                categoryPickerSection()
+                                
+                                // Duration
+                                textFieldSection(title: "Duration (minutes)*", placeholder: "e.g., 15", text: $viewModel.durationMinutesText, keyboardType: .numberPad)
+                                
+                                // Repetitions
+                                textFieldSection(title: "Repetitions (optional)", placeholder: "e.g., 10-12 reps", text: $viewModel.repetitions)
+                                
+                                // Detailed Description
+                                descriptionTextEditorSection()
+                                
+                                // TODO: Image Picker Section (если нужно будет добавлять/менять картинку)
+                                
+                                Spacer()
+                            }
+                            .padding(.horizontal, 20)
+                            .padding(.top, 10)
+                            .padding(.bottom, 20)
                         }
+                        .scrollIndicators(.hidden)
+                        .clipped()
+                    } else {
+                        // Fallback on earlier versions
                     }
-                )
+                }
+                .navigationTitle(viewModel.navigationTitle)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbarColorScheme(.dark, for: .navigationBar) // Для темного фона бара
+                .toolbar {
+                    ToolbarItem(placement: .navigationBarLeading) {
+                        Button("Cancel") {
+                            dismiss()
+                        }
+                        .foregroundColor(.appBlueAccent)
+                    }
+                    ToolbarItem(placement: .navigationBarTrailing) {
+                        Button("Save") {
+                            viewModel.saveDrill()
+                        }
+                        .foregroundColor(.appBlueAccent)
+                        .disabled(viewModel.drillName.isEmpty || viewModel.detailedDescription.isEmpty) // Простая проверка
+                    }
+                }
+                .alert(isPresented: $viewModel.showAlert) {
+                    Alert(
+                        title: Text(viewModel.alertTitle),
+                        message: Text(viewModel.alertMessage),
+                        dismissButton: .default(Text("OK")) {
+                            if viewModel.alertTitle == "Success" {
+                                dismiss() // Закрываем окно после успешного сохранения
+                            }
+                        }
+                    )
+                }
+            } else {
+                // Fallback on earlier versions
             }
         }
         .accentColor(.appBlueAccent) // Общий акцентный цвет для NavigationView
@@ -145,39 +154,29 @@ struct AddEditDrillView: View {
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(.appSectionHeaderText)
 
-            TextEditor(text: $viewModel.detailedDescription)
-                .frame(minHeight: 150, maxHeight: 300) // Ограничиваем высоту
-                .scrollContentBackground(.hidden)
-                .background(Color.appNotesTextEditorBackground) // Используем такой же фон, как для заметок
-                .foregroundColor(.appTextWhite)
-                .cornerRadius(8)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8)
-                        .stroke(Color.appTextFieldBackground.opacity(0.5), lineWidth: 1)
-                )
-                .overlay(alignment: .topLeading) {
-                     if viewModel.detailedDescription.isEmpty {
-                         Text("Include Setup, Execution, Variations...")
-                             .foregroundColor(.appTextFieldPlaceholder)
-                             .padding(.horizontal, 5)
-                             .padding(.vertical, 8)
-                             .allowsHitTesting(false)
-                     }
-                }
+            if #available(iOS 16.0, *) {
+                TextEditor(text: $viewModel.detailedDescription)
+                    .frame(minHeight: 150, maxHeight: 300) // Ограничиваем высоту
+                    .scrollContentBackground(.hidden)
+                    .background(Color.appNotesTextEditorBackground) // Используем такой же фон, как для заметок
+                    .foregroundColor(.appTextWhite)
+                    .cornerRadius(8)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8)
+                            .stroke(Color.appTextFieldBackground.opacity(0.5), lineWidth: 1)
+                    )
+                    .overlay(alignment: .topLeading) {
+                        if viewModel.detailedDescription.isEmpty {
+                            Text("Include Setup, Execution, Variations...")
+                                .foregroundColor(.appTextFieldPlaceholder)
+                                .padding(.horizontal, 5)
+                                .padding(.vertical, 8)
+                                .allowsHitTesting(false)
+                        }
+                    }
+            } else {
+                // Fallback on earlier versions
+            }
         }
-    }
-}
-
-// MARK: - Preview
-struct AddEditDrillView_Previews: PreviewProvider {
-    static var previews: some View {
-        // Для создания нового
-        AddEditDrillView()
-            .preferredColorScheme(.dark)
-        
-        // Для редактирования (нужен моковый DrillObject)
-//        let sampleDrillToEdit = PredefinedDrills.getAllPredefinedDrills().first!
-//        AddEditDrillView(drillToEdit: sampleDrillToEdit)
-//            .preferredColorScheme(.dark)
     }
 }

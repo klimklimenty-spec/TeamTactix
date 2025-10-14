@@ -18,6 +18,7 @@ enum PlayerPosition: String, CaseIterable, Identifiable {
     var id: String { self.rawValue }
 }
 
+@available(iOS 16.0, *)
 struct AddPlayerView: View {
     @Environment(\.dismiss) var dismiss
 

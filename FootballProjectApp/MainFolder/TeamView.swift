@@ -8,6 +8,7 @@
 import SwiftUI
 import RealmSwift
 
+@available(iOS 16.0, *)
 struct TeamView: View {
     @StateObject private var viewModel = TeamViewModel()
     @State private var initialDateForNewTraining: Date? = nil

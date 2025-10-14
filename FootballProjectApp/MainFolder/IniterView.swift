@@ -23,7 +23,11 @@ struct IniterView: View {
             RealmManager.shared.populateInitialDrillsIfNeeded()
         }
         .fullScreenCover(isPresented: $isShown) {
-            DrillLibraryView()
+            if #available(iOS 15.0, *) {
+                DrillLibraryView()
+            } else {
+                // Fallback on earlier versions
+            }
         }
     }
 }

@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+@available(iOS 15.0, *)
 struct CustomNavigationBar: View {
     let keyWindowSafeAreaInsets: EdgeInsets
     let dismiss: DismissAction

@@ -85,6 +85,7 @@ struct OnboardingPageContentView: View {
 
 import SwiftUI
 
+@available(iOS 15.0, *)
 struct OnboardingView: View {
     @State private var currentPage = 0
 
@@ -163,11 +164,5 @@ struct OnboardingView: View {
 extension UIEdgeInsets {
     var swiftUI: EdgeInsets {
         EdgeInsets(top: top, leading: left, bottom: bottom, trailing: right)
-    }
-}
-
-struct OnboardingContainerView_Previews: PreviewProvider { // Используйте для предпросмотра
-    static var previews: some View {
-        OnboardingView()
     }
 }

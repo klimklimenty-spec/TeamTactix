@@ -82,11 +82,15 @@ struct StrategyBoardView: View {
             }
         }
         .sheet(isPresented: $showingAddTokenSheet) {
-            AddStrategyTokenView { number, color in
-                guard fieldRenderedSize != .zero else { return }
-                let initialPosition = CGPoint(x: fieldRenderedSize.width / 2, y: fieldRenderedSize.height * 0.25)
-                let newToken = StrategyToken(numberText: number, position: initialPosition, color: color)
-                tokens.append(newToken)
+            if #available(iOS 15.0, *) {
+                AddStrategyTokenView { number, color in
+                    guard fieldRenderedSize != .zero else { return }
+                    let initialPosition = CGPoint(x: fieldRenderedSize.width / 2, y: fieldRenderedSize.height * 0.25)
+                    let newToken = StrategyToken(numberText: number, position: initialPosition, color: color)
+                    tokens.append(newToken)
+                }
+            } else {
+                // Fallback on earlier versions
             }
         }
     }

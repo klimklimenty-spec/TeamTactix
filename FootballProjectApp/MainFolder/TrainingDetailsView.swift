@@ -9,6 +9,7 @@ import Foundation
 import SwiftUI
 import RealmSwift
 
+@available(iOS 15.0, *)
 struct TrainingDetailsView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var viewModel: TrainingDetailsViewModel
@@ -221,25 +222,29 @@ struct TrainingDetailsView: View {
                 .font(.system(size: 20, weight: .bold))
                 .foregroundColor(.appSectionTitleColor)
 
-            TextEditor(text: $viewModel.notes)
-                .frame(height: 150)
-                .scrollContentBackground(.hidden) // Для iOS 16+ чтобы убрать стандартный фон
-                .background(Color.appNotesTextEditorBackground)
-                .foregroundColor(.appTextWhite)
-                .cornerRadius(8)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8)
-                        .stroke(Color.appTextFieldBackground.opacity(0.5), lineWidth: 1) // Как у TextField
-                )
-                .overlay(alignment: .topLeading) {
-                     if viewModel.notes.isEmpty {
-                         Text("Add your training notes here...")
-                             .foregroundColor(.appTextFieldPlaceholder)
-                             .padding(.horizontal, 5)
-                             .padding(.vertical, 8)
-                             .allowsHitTesting(false) // Чтобы не мешало вводу
-                     }
-                }
+            if #available(iOS 16.0, *) {
+                TextEditor(text: $viewModel.notes)
+                    .frame(height: 150)
+                    .scrollContentBackground(.hidden) // Для iOS 16+ чтобы убрать стандартный фон
+                    .background(Color.appNotesTextEditorBackground)
+                    .foregroundColor(.appTextWhite)
+                    .cornerRadius(8)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8)
+                            .stroke(Color.appTextFieldBackground.opacity(0.5), lineWidth: 1) // Как у TextField
+                    )
+                    .overlay(alignment: .topLeading) {
+                        if viewModel.notes.isEmpty {
+                            Text("Add your training notes here...")
+                                .foregroundColor(.appTextFieldPlaceholder)
+                                .padding(.horizontal, 5)
+                                .padding(.vertical, 8)
+                                .allowsHitTesting(false) // Чтобы не мешало вводу
+                        }
+                    }
+            } else {
+                // Fallback on earlier versions
+            }
         }
     }
     
@@ -276,17 +281,5 @@ struct TrainingDetailsView: View {
                 .cornerRadius(12)
             }
         }
-    }
-}
-
-// MARK: - Preview
-struct TrainingDetailsView_Previews: PreviewProvider {
-    static var previews: some View {
-        // Для превью нужен существующий TrainingSessionObject ID.
-        // Это сложно сделать без запуска Realm.
-        // Можно создать моковый ID или запустить на симуляторе.
-        // Пример с моковым ID (не будет работать без реального объекта в Realm):
-        TrainingDetailsView(trainingSessionId: ObjectId.generate())
-            .preferredColorScheme(.dark)
     }
 }
